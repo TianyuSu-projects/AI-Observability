@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Model Observability</title>
+  <meta
+    name="description"
+    content="A presentation-ready guide to AI model observability, covering architecture, metrics, governance, and production readiness."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark"></span>
+        <span>AI Model Observability</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#signals">Signals</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#governance">Governance</a>
+        <a href="#curriculum">Curriculum</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Production AI, made inspectable</p>
+          <h1>Observability is the control layer for modern AI systems.</h1>
+          <p class="hero-text">
+            Traditional monitoring can tell you whether an endpoint responded.
+            AI observability tells you whether the response was grounded, safe,
+            cost-efficient, and operationally trustworthy.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#overview">Explore the framework</a>
+            <a class="button button-secondary" href="#curriculum">View the learning path</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-grid">
+            <article class="metric-card accent-cyan">
+              <span class="metric-label">Runtime lens</span>
+              <strong>Traces</strong>
+              <p>Follow prompts, retrieval steps, tool calls, and outputs across the full request path.</p>
+            </article>
+            <article class="metric-card accent-amber">
+              <span class="metric-label">Quality lens</span>
+              <strong>Evaluations</strong>
+              <p>Measure groundedness, relevance, drift, confidence, and task completion under real traffic.</p>
+            </article>
+            <article class="metric-card accent-rose">
+              <span class="metric-label">Risk lens</span>
+              <strong>Guardrails</strong>
+              <p>Catch hallucinations, prompt injection, sensitive data leakage, and runaway cost patterns.</p>
+            </article>
+            <article class="metric-card accent-lime">
+              <span class="metric-label">Business lens</span>
+              <strong>Operations</strong>
+              <p>Correlate latency, token spend, model behavior, and human review thresholds in one system.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Executive overview</p>
+          <h2>Why AI observability matters now</h2>
+          <p>
+            Once AI systems move from experiments into finance, healthcare,
+            legal workflows, support automation, and autonomous operations,
+            the failure modes change. Reliability is no longer just uptime. It
+            becomes a question of truthfulness, drift, cost, policy compliance,
+            and decision traceability.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card">
+            <h3>Operational reliability</h3>
+            <p>
+              Production models degrade silently. Observability surfaces drift,
+              retrieval failures, latency spikes, and confidence drops before
+              user trust collapses.
+            </p>
+          </article>
+          <article class="story-card">
+            <h3>Governance and auditability</h3>
+            <p>
+              Enterprises need traceable evidence for how prompts, data,
+              retrieved context, and outputs led to a decision or action.
+            </p>
+          </article>
+          <article class="story-card">
+            <h3>Security posture</h3>
+            <p>
+              Large language models introduce prompt injection, insecure output
+              handling, excessive agency, and unbounded consumption risks that
+              classic APM does not understand.
+            </p>
+          </article>
+        </div>
+
+        <div class="highlight-band">
+          <div>
+            <span class="band-label">Core shift</span>
+            <p>Traditional software asks “did it run?”</p>
+          </div>
+          <div>
+            <span class="band-label">AI shift</span>
+            <p>Observable AI asks “was it correct, grounded, safe, and cost-effective?”</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="signals" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Key signals</p>
+          <h2>The telemetry stack for intelligent systems</h2>
+          <p>
+            AI observability extends metrics, logs, and traces with semantic and
+            model-specific signals needed to understand probabilistic systems in production.
+          </p>
+        </div>
+
+        <div class="signals-layout">
+          <div class="signals-list">
+            <article class="signal-card">
+              <h3>Drift detection</h3>
+              <p>Monitor input distribution changes, concept shifts, and delayed ground truth with statistical and proxy metrics.</p>
+            </article>
+            <article class="signal-card">
+              <h3>RAG quality</h3>
+              <p>Track answer relevance, faithfulness, context precision, and context recall to detect hallucinations early.</p>
+            </article>
+            <article class="signal-card">
+              <h3>Agent trajectory</h3>
+              <p>Inspect each step an agent takes, including tool selection, reasoning path, and execution outcomes.</p>
+            </article>
+            <article class="signal-card">
+              <h3>Cost and latency</h3>
+              <p>Measure token consumption, request duration, retries, and infrastructure correlation to control spend.</p>
+            </article>
+          </div>
+
+          <div class="signal-panel">
+            <div class="panel-shell">
+              <p class="panel-kicker">Production checklist</p>
+              <ul class="checklist">
+                <li>Capture end-to-end traces from prompt to final action</li>
+                <li>Define golden examples before optimizing evaluations</li>
+                <li>Separate offline benchmarking from live online monitoring</li>
+                <li>Route low-confidence or high-risk outputs to human review</li>
+                <li>Alert on abnormal spend, latency, or retrieval relevance drops</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Architecture</p>
+          <h2>From deterministic monitoring to semantic observability</h2>
+          <p>
+            The monitoring model evolves as systems become less deterministic.
+            AI applications require infrastructure visibility plus semantic
+            visibility into model behavior, context use, and agent actions.
+          </p>
+        </div>
+
+        <div class="comparison-table" role="region" aria-label="Observability comparison">
+          <div class="comparison-row comparison-head">
+            <span>Dimension</span>
+            <span>Traditional software</span>
+            <span>Predictive ML</span>
+            <span>Generative AI and agents</span>
+          </div>
+          <div class="comparison-row">
+            <span>Determinism</span>
+            <span>Rule-based and repeatable</span>
+            <span>Probabilistic prediction</span>
+            <span>Generative and autonomous</span>
+          </div>
+          <div class="comparison-row">
+            <span>Primary telemetry</span>
+            <span>Metrics, logs, traces</span>
+            <span>Features, predictions, drift scores</span>
+            <span>Prompts, context, token usage, tool calls</span>
+          </div>
+          <div class="comparison-row">
+            <span>Root-cause scope</span>
+            <span>Code, infra, network</span>
+            <span>Weights, data quality, distribution shifts</span>
+            <span>Prompt design, retrieval quality, reasoning path</span>
+          </div>
+          <div class="comparison-row">
+            <span>Success metrics</span>
+            <span>Uptime and error rate</span>
+            <span>Accuracy and recall</span>
+            <span>Groundedness, task success, policy adherence</span>
+          </div>
+          <div class="comparison-row">
+            <span>Common risk</span>
+            <span>Outage or slowness</span>
+            <span>Model decay and bias</span>
+            <span>Hallucination, prompt injection, runaway actions</span>
+          </div>
+        </div>
+
+        <div class="architecture-note">
+          <p>
+            OpenTelemetry and OpenInference help unify these signals so teams can
+            correlate AI behavior with the rest of the production stack instead
+            of treating model operations as a separate black box.
+          </p>
+        </div>
+      </section>
+
+      <section id="governance" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Governance and security</p>
+          <h2>Observability doubles as a compliance and defense layer</h2>
+          <p>
+            In regulated or high-impact deployments, observability is how teams
+            operationalize accountability. It creates the evidence needed for
+            review, intervention, and policy enforcement.
+          </p>
+        </div>
+
+        <div class="governance-grid">
+          <article class="governance-card">
+            <span class="tag">NIST-aligned</span>
+            <h3>Trustworthy AI requires evidence</h3>
+            <p>
+              Transparency, fairness, accountability, and robustness are not
+              slideware. They depend on traceable runtime data.
+            </p>
+          </article>
+          <article class="governance-card">
+            <span class="tag">OWASP-aware</span>
+            <h3>Threats are semantic, not only technical</h3>
+            <p>
+              Prompt injection and insecure outputs bypass conventional filters
+              because the exploit is often hidden in natural language.
+            </p>
+          </article>
+        </div>
+
+        <div class="risk-grid">
+          <article class="risk-card">
+            <h3>Prompt injection</h3>
+            <p>Trace prompt paths, validate inputs, and test for malicious instruction takeover.</p>
+          </article>
+          <article class="risk-card">
+            <h3>Insecure output handling</h3>
+            <p>Inspect generated outputs before downstream execution or rendering.</p>
+          </article>
+          <article class="risk-card">
+            <h3>Excessive agency</h3>
+            <p>Monitor tool permissions and require human approval for irreversible actions.</p>
+          </article>
+          <article class="risk-card">
+            <h3>Unbounded consumption</h3>
+            <p>Alert on token spikes, recursive loops, and abnormal latency that indicate cost abuse.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="curriculum" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Learning path</p>
+          <h2>A five-module website structure for teaching AI observability</h2>
+          <p>
+            The report outlined a practical curriculum. This site presents it as
+            a staged progression from foundational telemetry to advanced agent oversight.
+          </p>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <span class="module-number">01</span>
+            <h3>Telemetry and tracing foundations</h3>
+            <p>Learn MELT, end-to-end tracing, and basic instrumentation for LLM calls.</p>
+          </article>
+          <article class="module-card">
+            <span class="module-number">02</span>
+            <h3>RAG evaluation</h3>
+            <p>Measure answer relevance, faithfulness, and retrieval quality with practical labs.</p>
+          </article>
+          <article class="module-card">
+            <span class="module-number">03</span>
+            <h3>Production drift monitoring</h3>
+            <p>Detect changing data distributions, confidence shifts, and silent performance decay.</p>
+          </article>
+          <article class="module-card">
+            <span class="module-number">04</span>
+            <h3>Security and responsible AI</h3>
+            <p>Apply governance frameworks and adversarial testing to production AI systems.</p>
+          </article>
+          <article class="module-card">
+            <span class="module-number">05</span>
+            <h3>Agent observability</h3>
+            <p>Trace reasoning trajectories, tool use, and human-in-the-loop control points.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built from the project research report for a clean, presentation-ready overview of AI model observability.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
